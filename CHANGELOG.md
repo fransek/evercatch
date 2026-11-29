@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.1](https://github.com/fransek/evercatch/compare/v0.14.0...v0.14.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* declare the package as ESM and mark the CommonJS build ([#34](https://github.com/fransek/evercatch/issues/34)) ([9c0fa17](https://github.com/fransek/evercatch/commit/9c0fa171277e528660f8962b81241b2d2bdc6303))
+
 ## [0.14.0](https://github.com/fransek/evercatch/compare/v0.13.0...v0.14.0) (2026-11-18)
 
 
