@@ -5,6 +5,8 @@ on:
     branches:
       - main
 
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
 jobs:
   release-please:
     name: Create release
@@ -16,10 +18,11 @@ jobs:
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
     steps:
+      # Options live in release-please-config.json and the current version in
+      # .release-please-manifest.json. The v4 action ignores options such as
+      # `bump-minor-pre-major` when they are passed as inputs here.
       - uses: googleapis/release-please-action@v4
         id: release
-        with:
-          release-type: node
 
   publish:
     name: Stage npm release
@@ -41,6 +44,7 @@ jobs:
           node-version: lts/*
           registry-url: "https://registry.npmjs.org"
 
+      # `pnpm stage` needs pnpm >= 11.3
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
