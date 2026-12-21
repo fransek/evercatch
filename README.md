@@ -53,6 +53,23 @@ nullish. Every error type in the library is constrained to reject `null` and
 Falsy errors like `0`, `""` or `false` are allowed, though. If your error type
 can be falsy, check `error !== null` instead of `if (error)`.
 
+To check a result without destructuring it, for example when you want to
+return it as is, use `Result.isOk` or `Result.isErr`. Both narrow the result,
+and both handle falsy errors correctly:
+
+```typescript
+import { Result } from "evercatch";
+import { divide } from "./divide";
+
+function loggedDivide(a: number, b: number): Result<number, Error> {
+  const result = divide(a, b);
+  if (Result.isErr(result)) {
+    console.error(result[0].message);
+  }
+  return result;
+}
+```
+
 `Result` is both the type and a namespace holding the functions that work with
 it, so a single import gives you both. The same goes for `ResultAsync`,
 `ResultFn` and `ResultAsyncFn`.

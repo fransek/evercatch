@@ -1,7 +1,7 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
 
-import { err, ok } from "./shared";
-import type { ResultErr, ResultOk } from "./types";
+import { err, isErr, isOk, ok } from "./shared";
+import type { Result, ResultErr, ResultOk } from "./types";
 
 describe("shared", () => {
   describe("ok", () => {
@@ -81,6 +81,58 @@ describe("shared", () => {
       expect(err("boom")).toEqual(["boom", null]);
       expect(err(404)).toEqual([404, null]);
       expect(err({ code: "DB" })).toEqual([{ code: "DB" }, null]);
+    });
+  });
+
+  describe("isOk and isErr", () => {
+    it("should tell ok results from error results", () => {
+      expect(isOk(ok(42))).toBe(true);
+      expect(isErr(ok(42))).toBe(false);
+      expect(isOk(err("boom"))).toBe(false);
+      expect(isErr(err("boom"))).toBe(true);
+    });
+
+    it("should treat an ok result holding null as ok", () => {
+      expect(isOk(ok(null))).toBe(true);
+      expect(isErr(ok(null))).toBe(false);
+    });
+
+    it("should treat falsy errors as errors", () => {
+      for (const error of [0, "", false, 0n, NaN]) {
+        expect(isErr(err(error))).toBe(true);
+        expect(isOk(err(error))).toBe(false);
+      }
+    });
+
+    it("should narrow the result without destructuring it", () => {
+      const result = ok(42) as Result<number, Error>;
+
+      if (isOk(result)) {
+        expectTypeOf(result).toEqualTypeOf<ResultOk<number>>();
+        expectTypeOf(result[1]).toEqualTypeOf<number>();
+      } else {
+        expectTypeOf(result).toEqualTypeOf<ResultErr<Error>>();
+      }
+
+      if (isErr(result)) {
+        expectTypeOf(result).toEqualTypeOf<ResultErr<Error>>();
+        expectTypeOf(result[0]).toEqualTypeOf<Error>();
+      } else {
+        expectTypeOf(result).toEqualTypeOf<ResultOk<number>>();
+      }
+    });
+
+    it("should keep the result type when returned as is", () => {
+      function passThrough(): Result<number, string> {
+        const result = ok(42) as Result<number, string>;
+        if (isErr(result)) {
+          return result;
+        }
+        return result;
+      }
+
+      expectTypeOf(passThrough()).toEqualTypeOf<Result<number, string>>();
+      expect(passThrough()).toEqual([null, 42]);
     });
   });
 });

@@ -1,4 +1,4 @@
-import type { NonNullishError, ResultErr, ResultOk } from "./types";
+import type { NonNullishError, Result, ResultErr, ResultOk } from "./types";
 
 /**
  * Creates a successful result with the given value.
@@ -59,6 +59,57 @@ export function err<E extends NonNullishError<E> = Error>(
   error?: E,
 ): ResultErr<E> {
   return [error ?? (new Error() as E), null] as const;
+}
+
+/**
+ * Checks whether a result is ok, narrowing it to a {@link ResultOk}.
+ *
+ * Reads better than `result[0] === null` when you want to keep the result
+ * whole, for example to return it as is, instead of destructuring it.
+ * @group Core
+ * @template T The type of the value.
+ * @template E The type of the error. Cannot be nullish.
+ * @param result The result to check.
+ * @returns `true` if the result is ok, `false` if it holds an error.
+ * @example
+ * ```typescript
+ * const result = divide(10, 2);
+ * if (isOk(result)) {
+ *   console.log(result[1]); // number
+ * }
+ * return result;
+ * ```
+ */
+export function isOk<T, E extends NonNullishError<E>>(
+  result: Result<T, E>,
+): result is ResultOk<T> {
+  return result[0] === null;
+}
+
+/**
+ * Checks whether a result holds an error, narrowing it to a {@link ResultErr}.
+ *
+ * Reads better than `result[0]` when you want to keep the result whole, for
+ * example to return it as is, instead of destructuring it. Unlike a truthiness
+ * check, it also catches falsy errors such as `0`, `""` or `false`.
+ * @group Core
+ * @template T The type of the value.
+ * @template E The type of the error. Cannot be nullish.
+ * @param result The result to check.
+ * @returns `true` if the result holds an error, `false` if it is ok.
+ * @example
+ * ```typescript
+ * const result = divide(10, 0);
+ * if (isErr(result)) {
+ *   console.error(result[0]); // Error
+ * }
+ * return result;
+ * ```
+ */
+export function isErr<T, E extends NonNullishError<E>>(
+  result: Result<T, E>,
+): result is ResultErr<E> {
+  return result[0] !== null;
 }
 
 export function defaultMapErr<E extends NonNullishError<E> = Error>(
