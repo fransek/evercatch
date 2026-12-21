@@ -8,7 +8,7 @@ import {
   unwrapAsyncOrElse,
   unwrapAsyncOrThrow,
 } from "./async";
-import { err, ok } from "./shared";
+import { err, isErr, isOk, ok } from "./shared";
 import {
   fromSync,
   fromThrowable,
@@ -202,6 +202,10 @@ export const Result = {
   ok,
   /** See {@link err}. */
   err,
+  /** See {@link isOk}. */
+  isOk,
+  /** See {@link isErr}. */
+  isErr,
   /** See {@link fromSync}. */
   from: fromSync,
   /** See {@link unwrapOrThrow}. */

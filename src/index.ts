@@ -16,7 +16,7 @@ export {
   tryPromiseOrThrow,
 } from "./deprecated";
 export type { NotNullish } from "./deprecated";
-export { err, ok } from "./shared";
+export { err, isErr, isOk, ok } from "./shared";
 export {
   fromSync,
   fromThrowable,
