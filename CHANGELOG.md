@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.0](https://github.com/fransek/evercatch/compare/v0.14.1...v0.15.0) (2026-12-21)
+
+
+### Features
+
+* add Result.isOk and Result.isErr type guards ([#36](https://github.com/fransek/evercatch/issues/36)) ([7b984bd](https://github.com/fransek/evercatch/commit/7b984bd3185accf38e12011d2bd7d7aae9b30da9))
+
 ## [0.14.1](https://github.com/fransek/evercatch/compare/v0.14.0...v0.14.1) (2026-11-29)
 
 
